@@ -69,7 +69,7 @@
   <header>
     <div class="selo"></div>
     <h1>Política de Privacidade</h1>
-    <p class="subtitulo">A2VERSO — app para casais · atualizado em 05/10/2026</p>
+    <p class="subtitulo">A2VERSO — app para casais · atualizado em 26/11/2026</p>
   </header>
 
   <div class="card">
@@ -85,12 +85,27 @@
       <tr><th>Dado</th><th>Pra quê usamos</th></tr>
       <tr><td>Nome, e-mail, foto de perfil, telefone (opcional)</td><td>Identificar você e seu par dentro do app</td></tr>
       <tr><td>Humor registrado</td><td>Mostrar o estado emocional pro seu par, histórico pessoal</td></tr>
-      <tr><td>Mensagens do chat privado e conversa com o Aconselhador (IA)</td><td>Funcionamento do chat e do assistente de conversa</td></tr>
+      <tr><td>Mensagens do chat privado entre você e seu par</td><td>Funcionamento do chat de casal</td></tr>
+      <tr><td>Mensagens trocadas com o Aconselhador (IA) e contexto da conversa (primeiro nome, nome do par, data de início do relacionamento, características de personalidade, último estado emocional registrado, conflitos recorrentes)</td><td>Gerar respostas personalizadas do assistente de IA — processado por um provedor externo (OpenAI), ver seção 5</td></tr>
+      <tr><td>Filtros de ideias de encontro (quando, quanto gastar, onde) e cidade cadastrada no perfil</td><td>Gerar sugestões de encontro com IA (recurso Premium) — processado pela OpenAI, nunca inclui nome, telefone, histórico de chat ou dados do ciclo menstrual, ver seção 5</td></tr>
       <tr><td>Fotos (memórias, desejos, avatar)</td><td>Montar a linha do tempo de memórias e a lista de desejos do casal</td></tr>
       <tr><td>Itens da lista de desejos</td><td>Lista de presentes compartilhada com seu par</td></tr>
       <tr><td>Pontos do Matrimilhas</td><td>Sistema de pontos/gamificação do casal</td></tr>
       <tr><td>Token de notificação (OneSignal)</td><td>Enviar notificações push (ex.: "seu par te mandou uma mensagem")</td></tr>
     </table>
+
+    <div class="aviso">
+      <strong>Agenda do celular (recurso Premium, opcional):</strong> se você
+      escolher trazer compromissos da agenda nativa do seu celular pro
+      calendário do casal, o app só <strong>lê</strong> os eventos das
+      agendas que você autorizar — nunca escreve nem apaga nada na sua
+      agenda. Compromissos pessoais (que você não converteu num evento do
+      casal) aparecem só pra você, dentro do app, e <strong>nunca são
+      enviados pro Supabase nem mostrados ao seu par</strong>. Só quando
+      você mesmo escolhe "Adicionar ao calendário de vocês" é que os dados
+      daquele compromisso específico passam a ser salvos como um evento do
+      casal de verdade.
+    </div>
 
     <h2>3. Onde seus dados ficam</h2>
     <p>
@@ -121,14 +136,22 @@
     <ul>
       <li><strong>Supabase</strong> — banco de dados e armazenamento de arquivos (necessário pro app funcionar).</li>
       <li><strong>OneSignal</strong> — envio de notificações push.</li>
+      <li><strong>OpenAI</strong> — processa, por meio da nossa API, duas funcionalidades de inteligência artificial:
+        <ul>
+          <li><em>Aconselhador (Conexão IA):</em> sua mensagem, o histórico recente da conversa e um contexto do casal
+            (primeiro nome seu e do seu par, data de início do relacionamento, características de personalidade
+            cadastradas, último estado emocional registrado e conflitos recorrentes) são enviados pra OpenAI gerar a
+            resposta. Nunca enviamos sobrenome, telefone, fotos, dados do ciclo menstrual ou conversas do chat com
+            seu par.</li>
+          <li><em>Ideias de encontro (Premium):</em> só os filtros escolhidos (quando, orçamento, onde), a cidade
+            cadastrada no perfil e características gerais do casal são enviados — nunca nome, telefone, histórico de
+            chat ou dados do ciclo menstrual.</li>
+        </ul>
+      </li>
     </ul>
     <p>
-      Nenhum desses provedores vende ou usa seus dados para fins
-      próprios de publicidade. Hoje o Aconselhador (IA) do app funciona
-      com respostas já prontas dentro do próprio app — nenhum dado é
-      enviado a um provedor externo de inteligência artificial. Se isso
-      mudar no futuro, atualizaremos esta política antes de ativar, e
-      avisaremos dentro do app.
+      Nenhum desses provedores vende seus dados ou os usa para fins próprios de publicidade. A OpenAI processa o que
+      é enviado só pra gerar a resposta/sugestão daquele pedido, de acordo com a própria política de privacidade dela.
     </p>
 
     <h2>6. Seus direitos (LGPD)</h2>
